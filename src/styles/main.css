@@ -1035,6 +1035,16 @@ section.o {
   to { transform: translateY(-50%); }
 }
 
+#snd:hover {
+  border-color: var(--cream);
+}
+
+.film-cta {
+  position: relative;
+  z-index: 3;
+  margin-top: 36px;
+}
+
 #snd {
   position: absolute;
   left: 50%;

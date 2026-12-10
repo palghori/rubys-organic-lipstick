@@ -1,3 +1,9 @@
+import '@fontsource/bodoni-moda/latin-500.css';
+import '@fontsource/bodoni-moda/latin-500-italic.css';
+import '@fontsource/bodoni-moda/latin-800.css';
+import '@fontsource/inter/latin-400.css';
+import '@fontsource/inter/latin-500.css';
+import '@fontsource/inter/latin-600.css';
 import './styles/main.css';
 import Lenis from 'lenis';
 import gsap from 'gsap';

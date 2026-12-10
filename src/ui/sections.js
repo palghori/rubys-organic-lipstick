@@ -16,6 +16,15 @@ import { createAmbientPlayer } from '../audio/ambient.js';
 const $ = (s) => document.querySelector(s);
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 
+const ESC_MAP = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
+const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ESC_MAP[c]);
+
+function bindMediaFallback(root, selector) {
+  root?.querySelectorAll(selector).forEach((el) => {
+    el.addEventListener('error', () => el.remove(), { once: true });
+  });
+}
+
 const PROP_EMOJI = {
   cherry: '🍒',
   heart: '🤍',
@@ -88,8 +97,34 @@ function createCarousel(el, count, speed, paint) {
 export function initUI({ getSelectedIndex, setSelectedIndex, reducedMotion, scrollToTop }) {
   const salePrice = REGULAR_PRICE * SALE_RATE;
 
-  // 1. BAG DRAWER
-  const bagMap = {};
+  // 1. BAG DRAWER (schema-validated storage)
+  const BAG_KEY = 'rubys_organic_bag_v1';
+  const loadBag = () => {
+    const out = {};
+    try {
+      const raw = JSON.parse(localStorage.getItem(BAG_KEY) || '{}');
+      if (raw && typeof raw === 'object' && !Array.isArray(raw)) {
+        for (const [k, v] of Object.entries(raw)) {
+          const idx = Number(k);
+          const qty = Number(v);
+          if (Number.isInteger(idx) && idx >= 0 && idx < SHADES.length && Number.isInteger(qty) && qty > 0 && qty <= 99) {
+            out[idx] = qty;
+          }
+        }
+      }
+    } catch {
+      // Ignore tampered or unavailable storage
+    }
+    return out;
+  };
+  const saveBag = () => {
+    try {
+      localStorage.setItem(BAG_KEY, JSON.stringify(bagMap));
+    } catch {
+      // Ignore storage quota errors
+    }
+  };
+  const bagMap = loadBag();
   const bagDrawer = $('#bd');
   const bagList = $('#bl');
   const bagCount = $('#bc');
@@ -108,6 +143,7 @@ export function initUI({ getSelectedIndex, setSelectedIndex, reducedMotion, scro
       bagTotal.textContent = fmtINR(0);
       bagSave.textContent = '−' + fmtINR(0);
       checkoutBtn.disabled = true;
+      saveBag();
       return;
     }
 
@@ -116,17 +152,17 @@ export function initUI({ getSelectedIndex, setSelectedIndex, reducedMotion, scro
       .map((k) => {
         const s = SHADES[k];
         return `<div class="bi">
-          <i style="background:${s.hex}"></i>
+          <i style="background:${esc(s.hex)}"></i>
           <div>
-            <b>${s.name}</b>
-            <small>${s.finish} · ${fmtINR(salePrice)}</small>
+            <b>${esc(s.name)}</b>
+            <small>${esc(s.finish)} · ${esc(fmtINR(salePrice))}</small>
             <div class="q">
-              <button type="button" data-q="-1" data-k="${k}" aria-label="Decrease ${s.name}">−</button>
+              <button type="button" data-q="-1" data-k="${esc(k)}" aria-label="Decrease ${esc(s.name)}">−</button>
               <span>${bagMap[k]}</span>
-              <button type="button" data-q="1" data-k="${k}" aria-label="Increase ${s.name}">+</button>
+              <button type="button" data-q="1" data-k="${esc(k)}" aria-label="Increase ${esc(s.name)}">+</button>
             </div>
           </div>
-          <button type="button" class="rm" data-k="${k}" aria-label="Remove ${s.name}">✕</button>
+          <button type="button" class="rm" data-k="${esc(k)}" aria-label="Remove ${esc(s.name)}">✕</button>
         </div>`;
       })
       .join('');
@@ -135,11 +171,13 @@ export function initUI({ getSelectedIndex, setSelectedIndex, reducedMotion, scro
     const saved = totalQty * (REGULAR_PRICE - salePrice);
     bagTotal.textContent = fmtINR(sub);
     bagSave.textContent = '−' + fmtINR(saved);
+    saveBag();
   };
 
   const addToBag = (idx) => {
-    const i = idx ?? getSelectedIndex();
-    bagMap[i] = (bagMap[i] || 0) + 1;
+    const i = Number(idx ?? getSelectedIndex());
+    if (!Number.isInteger(i) || i < 0 || i >= SHADES.length) return;
+    bagMap[i] = Math.min(99, (bagMap[i] || 0) + 1);
     orderToast.hidden = true;
     renderBag();
     $('#bag')?.animate([{ transform: 'scale(1.22)' }, { transform: 'none' }], { duration: 220 });
@@ -297,17 +335,18 @@ export function initUI({ getSelectedIndex, setSelectedIndex, reducedMotion, scro
     const svg = makeMusePortraitSvg(i, s.hex, s.finish);
     return `<div class="m">
       ${svg}
-      <img class="m-img" src="/muses/muse-${num}.jpg" alt="${m.title} wearing ${s.name}" loading="lazy" onerror="this.remove()">
+      <img class="m-img" src="/muses/muse-${num}.jpg" alt="${esc(m.title)} wearing ${esc(s.name)}" loading="lazy">
       <div class="m-scrim" aria-hidden="true"></div>
       <span class="no">${num}</span>
-      <b>${m.title}</b>
-      <small>${m.blurb}</small>
+      <b>${esc(m.title)}</b>
+      <small>${esc(m.blurb)}</small>
       <div class="m-foot">
-        <small class="m-shade"><i class="m-swatch" style="background:${s.hex}"></i>${s.name} · ${fmtINR(salePrice)}</small>
+        <small class="m-shade"><i class="m-swatch" style="background:${esc(s.hex)}"></i>${esc(s.name)} · ${esc(fmtINR(salePrice))}</small>
         <button type="button" data-add="${m.shade}">ADD +</button>
       </div>
     </div>`;
   }).join('');
+  bindMediaFallback(arcEl, '.m-img');
 
   const museCards = [...arcEl.children];
   createCarousel(arcEl, MUSES.length, reducedMotion ? 0 : 0.0035, (i, d) => {
@@ -424,17 +463,18 @@ export function initUI({ getSelectedIndex, setSelectedIndex, reducedMotion, scro
     const s = SHADES[r.shade];
     const num = reelNum(i);
     return `<div class="rl" data-i="${i}" style="background:url('${reelCovers[i]}') center/cover">
-      <video class="rl-vid" src="/reels/reel-${num}.mp4" poster="${reelCovers[i]}" muted loop playsinline preload="metadata" onerror="this.remove()"></video>
+      <video class="rl-vid" src="/reels/reel-${num}.mp4" poster="${reelCovers[i]}" muted loop playsinline preload="metadata"></video>
       <div class="rl-scrim" aria-hidden="true"></div>
-      <small>REEL ${num} · ${r.duration}</small>
+      <small>REEL ${num} · ${esc(r.duration)}</small>
       <div class="pl" aria-hidden="true">▶</div>
       <div>
-        <small>${s.name}</small>
-        <div><b>${r.title}</b></div>
+        <small>${esc(s.name)}</small>
+        <div><b>${esc(r.title)}</b></div>
         <div class="pb"></div>
       </div>
     </div>`;
   }).join('');
+  bindMediaFallback(stripEl, '.rl-vid');
 
   // Auto-play strip videos only while #reels is in viewport
   new IntersectionObserver(
@@ -482,13 +522,13 @@ export function initUI({ getSelectedIndex, setSelectedIndex, reducedMotion, scro
     const s = SHADES[r.shade];
     const num = reelNum(ri);
     rM.style.background = reelBg(ri);
-    rM.innerHTML = `<video class="rc-vid" src="/reels/reel-${num}.mp4" poster="${reelCovers[ri]}" muted loop playsinline autoplay onerror="this.remove()"></video>
+    rM.innerHTML = `<video class="rc-vid" src="/reels/reel-${num}.mp4" poster="${reelCovers[ri]}" muted loop playsinline autoplay></video>
       <div class="rc-scrim" aria-hidden="true"></div>
-      <small>REEL ${num} · ${r.duration}</small>
-      <small>${s.name} · ${s.finish}</small>
-      <h3>${r.title}</h3>
+      <small>REEL ${num} · ${esc(r.duration)}</small>
+      <small>${esc(s.name)} · ${esc(s.finish)}</small>
+      <h3>${esc(r.title)}</h3>
       <p>One swipe, all-day colour.</p>
-      <b>${fmtINR(salePrice)}</b>
+      <b>${esc(fmtINR(salePrice))}</b>
       <div style="margin-top:8px;display:flex;gap:12px;align-items:center">
         <button type="button" class="btn" id="radd">Add to bag</button>
         <a href="#shop" id="rall" style="color:#fff;font-size:13px">All shades</a>
@@ -501,9 +541,10 @@ export function initUI({ getSelectedIndex, setSelectedIndex, reducedMotion, scro
     ].forEach(([id, k, dir]) => {
       const el = $('#' + id);
       el.style.background = reelBg(k);
-      el.innerHTML = `<video class="rc-vid" src="/reels/reel-${reelNum(k)}.mp4" poster="${reelCovers[k]}" muted loop playsinline preload="metadata" onerror="this.remove()"></video>`;
+      el.innerHTML = `<video class="rc-vid" src="/reels/reel-${reelNum(k)}.mp4" poster="${reelCovers[k]}" muted loop playsinline preload="metadata"></video>`;
       el.style.setProperty('--x', `${dir * Math.min(345, window.innerWidth * 0.78) * 0.85}px`);
     });
+    bindMediaFallback(rv, '.rc-vid');
 
     $('#rbar').innerHTML = REELS.map(() => '<i><b></b></i>').join('');
   };
