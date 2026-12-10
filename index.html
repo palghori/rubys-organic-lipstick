@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Ruby’s Organic — Black Friday Lip Lab</title>
+  <meta name="description" content="Ruby’s Organic Black Friday Lip Lab: 30% off everything. Explore our procedural 3D lipstick, formula chapters, muse portraits, swatch bar, lip reels, and interactive shade finder." />
+  <meta name="theme-color" content="#2a0713" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;0,6..96,800;1,6..96,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <!-- Fixed 3D Stage -->
+  <canvas id="cv" aria-hidden="true"></canvas>
+
+  <!-- Liquid Shader Preloader -->
+  <div id="pre" role="status" aria-label="Loading Ruby’s Organic">
+    <canvas id="pre-cv" aria-hidden="true"></canvas>
+    <div class="pre-brand">
+      <svg class="rose-mark" viewBox="0 0 32 32" width="38" height="38" aria-hidden="true">
+        <path d="M16 4c-3.5 0-6 2.5-6 6 0 2.2 1.2 4.1 3 5.1-2.5.4-4.5 2.4-4.5 5 0 3.3 2.7 6 6 6h3c3.3 0 6-2.7 6-6 0-2.6-2-4.6-4.5-5 1.8-1 3-2.9 3-5.1 0-3.5-2.5-6-6-6Z" fill="none" stroke="currentColor" stroke-width="1.8"/>
+        <path d="M16 8.5c-1.7 0-3 1.3-3 3s1.3 3 3 3 3-1.3 3-3-1.3-3-3-3Zm0 7.5c-2.2 0-4 1.6-4 3.8 0 2.1 1.8 3.7 4 3.7s4-1.6 4-3.7c0-2.2-1.8-3.8-4-3.8Z" fill="currentColor" opacity=".85"/>
+      </svg>
+      <span>Ruby’s Organic</span>
+    </div>
+  </div>
+
+  <!-- Top Navigation Bar -->
+  <header class="topbar">
+    <a href="#top" class="brand-link" aria-label="Ruby’s Organic home">
+      <svg class="rose-mark" viewBox="0 0 32 32" width="24" height="24" aria-hidden="true">
+        <path d="M16 4c-3.5 0-6 2.5-6 6 0 2.2 1.2 4.1 3 5.1-2.5.4-4.5 2.4-4.5 5 0 3.3 2.7 6 6 6h3c3.3 0 6-2.7 6-6 0-2.6-2-4.6-4.5-5 1.8-1 3-2.9 3-5.1 0-3.5-2.5-6-6-6Z" fill="none" stroke="currentColor" stroke-width="1.8"/>
+        <path d="M16 8.5c-1.7 0-3 1.3-3 3s1.3 3 3 3 3-1.3 3-3-1.3-3-3-3Zm0 7.5c-2.2 0-4 1.6-4 3.8 0 2.1 1.8 3.7 4 3.7s4-1.6 4-3.7c0-2.2-1.8-3.8-4-3.8Z" fill="currentColor" opacity=".85"/>
+      </svg>
+      <span>Ruby’s Organic</span>
+    </a>
+
+    <nav id="nav" aria-label="Primary">
+      <a href="#top" class="on">Sale</a>
+      <a href="#inside">Inside</a>
+      <a href="#muse">Muse</a>
+      <a href="#shop">Shop</a>
+      <a href="#reels">Reels</a>
+      <a href="#finder">Finder</a>
+      <a href="#edit">Edit</a>
+    </nav>
+
+    <div class="top-actions">
+      <button id="bag" class="bag-btn" aria-label="Open shopping bag">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <path d="M6 8h12l1 12H5L6 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/>
+        </svg>
+        <i id="bc">0</i>
+      </button>
+      <a href="#shop" class="cta-pill">Seal a kiss</a>
+    </div>
+  </header>
+
+  <div id="pct" aria-hidden="true">0%</div>
+
+  <main>
+    <!-- 01 · SALE HERO -->
+    <section class="hero" id="top">
+      <div class="lb lb-l" aria-hidden="true"><span>BLACK<br>FRIDAY</span></div>
+      <div class="lb lb-r" aria-hidden="true"><span>BLACK<br>FRIDAY</span></div>
+
+      <div class="hero-kicker">BLACK FRIDAY · EARLY ACCESS</div>
+      <div class="hh">
+        <h1 class="rise">30% off everything</h1>
+      </div>
+
+      <div class="hinfo" id="hinfo">
+        <small id="hn">01 / 08 · SATIN</small>
+        <h2 id="hs">Ruby Rite</h2>
+        <p class="hprice"><s id="ho">₹2,500</s> <b id="hp">₹1,750</b></p>
+      </div>
+
+      <div class="hero-cta-wrap">
+        <a class="btn-outline" href="#shop">SHOP THE SALE →</a>
+      </div>
+
+      <button class="ar" id="pv" aria-label="Previous shade">‹</button>
+      <button class="ar" id="nx" aria-label="Next shade">›</button>
+    </section>
+
+    <!-- 02 & 03 · INSIDE (4 CHAPTERS) -->
+    <section id="inside">
+      <div class="stk">
+        <!-- Rose-gold architectural arch -->
+        <div class="inside-arch" id="inside-arch" aria-hidden="true"></div>
+
+        <!-- 3D-tracked Hotspot Leader Lines -->
+        <div class="hotspots" id="hotspots" aria-hidden="true"></div>
+
+        <!-- Orbiting Formula Ingredients -->
+        <div class="ingredients" id="ingredients" aria-hidden="true"></div>
+
+        <div class="txt">
+          <div class="ch-meter">
+            <span id="ch-cur">01</span>
+            <span class="ch-line"><i id="ch-fill"></i></span>
+            <span>04</span>
+          </div>
+          <small class="ch-kicker" id="ck">CHAPTER 01 — THE CASE</small>
+          <h2 id="ct">Dressed in Gold</h2>
+          <p id="cp"></p>
+          <div class="chs" id="chs" role="tablist" aria-label="Lipstick chapters"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 · RIBBON SWIRL -->
+    <section id="swirl" class="sw">
+      <div class="stk">
+        <div class="swirl-bg-type" aria-hidden="true">RUBY</div>
+        <h2 class="rise">Wrapped in ruby</h2>
+      </div>
+    </section>
+
+    <!-- 05 · MUSE ARC -->
+    <section class="dk" id="muse">
+      <div class="sec-head">
+        <div>
+          <small class="sec-kicker">THE MUSES — TEN PORTRAITS</small>
+          <h2 class="rise">Worn by <em>muses</em></h2>
+        </div>
+        <div class="sec-sub">
+          <p>Ten faces, eight Ruby’s Organic shades — from nudes to noir, the way they’re meant to be worn. Pause on a portrait, add its shade to your bag.</p>
+          <span class="drag-hint">↔ DRAG TO EXPLORE</span>
+        </div>
+      </div>
+      <div class="arc" id="arc"></div>
+      <div class="mq" id="mq" aria-hidden="true"></div>
+      <div class="row2">
+        <a class="btn" href="#shop">Shop all shades</a>
+        <a class="ghost" href="#finder">Find your match</a>
+      </div>
+    </section>
+
+    <!-- 06 · MUSE FILM -->
+    <section class="dk film" id="film">
+      <h2 class="rise">Feel the <em>velvet</em></h2>
+      <div class="glow fm" aria-hidden="true"></div>
+      <div class="cols l" aria-hidden="true"></div>
+      <div class="cols r" aria-hidden="true"></div>
+      <div class="fr">
+        <i></i><i></i><i></i><i></i>
+        <div class="fm">
+          <canvas id="film-cv" aria-label="Velvet lip campaign film"></canvas>
+          <video id="mv" muted loop playsinline preload="none"></video>
+        </div>
+        <button id="snd" type="button">Sound off</button>
+      </div>
+      <a class="btn-outline" style="position:relative;z-index:3;margin-top:36px" href="#shop">SHOP THE COLLECTION ↗</a>
+    </section>
+
+    <!-- 07 · SWATCH BAR -->
+    <section class="o" id="shop">
+      <div class="sec-head light">
+        <div>
+          <small class="sec-kicker">THE SWATCH BAR — EIGHT SHADES</small>
+          <h2 class="rise">Pick your <em>pout</em></h2>
+        </div>
+        <div class="sec-sub">
+          <p>Tilt a card, hover to paint a swatch, press it. Hit <b>+</b> to drop a shade into your bag.</p>
+        </div>
+      </div>
+      <div class="cards" id="cards"></div>
+    </section>
+
+    <!-- 08 · LIP REELS -->
+    <section class="dk" id="reels">
+      <div class="sec-head">
+        <div>
+          <small class="sec-kicker">LIP REELS — NINE STORIES</small>
+          <h2 class="rise">In <em>motion</em></h2>
+        </div>
+        <div class="sec-sub">
+          <p>Tap any reel for full-screen stories. Drag, fling, or use the controls below.</p>
+        </div>
+      </div>
+      <div class="strip" id="strip"></div>
+      <div class="ctl">
+        <button id="rprev" type="button" aria-label="Previous reel">←</button>
+        <button id="rpause" type="button">❚❚ Pause</button>
+        <button id="rnext" type="button" aria-label="Next reel">→</button>
+      </div>
+    </section>
+
+    <!-- 10 · SHADE FINDER -->
+    <section class="o" id="finder">
+      <div class="sec-head light">
+        <div>
+          <small class="sec-kicker">INTERACTIVE TRY-ON</small>
+          <h2 class="rise">Find your <em>shade</em></h2>
+        </div>
+      </div>
+      <div class="fd">
+        <svg viewBox="0 0 400 300" id="face" aria-label="Interactive lip try-on">
+          <defs>
+            <linearGradient id="sk" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" id="s1"/>
+              <stop offset="1" id="s2"/>
+            </linearGradient>
+            <radialGradient id="lip-rad" cx="50%" cy="45%" r="60%">
+              <stop offset="0%" id="l-hi" stop-color="#ffffff" stop-opacity="0.22"/>
+              <stop offset="100%" stop-color="#000000" stop-opacity="0.18"/>
+            </radialGradient>
+            <filter id="nz">
+              <feTurbulence baseFrequency=".85" numOctaves="2" seed="3"/>
+              <feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .10 0"/>
+            </filter>
+          </defs>
+          <rect width="400" height="300" fill="url(#sk)" rx="24"/>
+          <rect width="400" height="300" filter="url(#nz)" rx="24"/>
+          <path class="lp" id="lu" d="M60 150C100 110 160 105 200 125C240 105 300 110 340 150C300 160 250 165 200 160C150 165 100 160 60 150Z"/>
+          <path class="lp" id="ll" d="M60 150C110 165 150 168 200 160C250 168 290 165 340 150C320 215 260 245 200 245C140 245 80 215 60 150Z"/>
+          <path d="M60 150C100 110 160 105 200 125C240 105 300 110 340 150C320 215 260 245 200 245C140 245 80 215 60 150Z" fill="url(#lip-rad)" pointer-events="none"/>
+          <g stroke="#0003" stroke-width="1" fill="none">
+            <path d="M120 175q5 25 10 40M160 180q3 22 6 45M240 180q-3 22-6 45M280 175q-5 25-10 40"/>
+            <path d="M60 150C110 165 150 168 200 160C250 168 290 165 340 150" stroke="#1a040c" stroke-width="1.4" opacity=".45"/>
+          </g>
+          <ellipse cx="200" cy="204" rx="56" ry="13" fill="#fff" opacity=".36"/>
+          <ellipse cx="165" cy="126" rx="20" ry="4" fill="#fff" opacity=".24"/>
+          <g id="arm-swatch-chip">
+            <rect x="292" y="14" width="94" height="28" rx="14" fill="#fff" opacity=".75"/>
+            <circle cx="308" cy="28" r="6" class="lp"/>
+            <text x="346" y="32" font-size="11" font-weight="600" text-anchor="middle" fill="#2a0713" font-family="Inter, sans-serif">arm swatch</text>
+          </g>
+        </svg>
+
+        <div>
+          <h3 id="fn" class="finder-title"></h3>
+          <p id="fi" class="finder-meta"></p>
+          <div class="finder-label">Skin tone</div>
+          <div class="dots" id="dots"></div>
+          <div class="finder-label">Shade</div>
+          <div class="pills" id="pills"></div>
+          <a class="btn" href="#top" id="see3d">See it in 3D</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 11 · THE EDIT -->
+    <section class="o" id="edit">
+      <div class="sec-head light">
+        <div>
+          <small class="sec-kicker">CURATED STILL LIFE</small>
+          <h2 class="rise">Top 7 Ruby’s Organic shades for winter 2026</h2>
+        </div>
+      </div>
+      <div class="edit" id="ed"></div>
+    </section>
+  </main>
+
+  <!-- Bag Drawer -->
+  <aside id="bd" aria-label="Shopping bag" aria-hidden="true">
+    <div class="bh">
+      <b>Your bag</b>
+      <button id="bdx" type="button" aria-label="Close bag">✕</button>
+    </div>
+    <div id="bl"></div>
+    <div class="bf">
+      <div class="bf-row"><span>Black Friday (30% off)</span><b id="bsave">−₹0</b></div>
+      <div class="bf-row"><span>Subtotal</span><b id="bt">₹0</b></div>
+      <button id="checkout-btn" type="button">Complete Demo Order</button>
+      <div id="order-toast" class="order-toast" hidden>Order preview confirmed — no real payment is processed.</div>
+      <small>Ruby’s Organic concept storefront: no real payment or shipment is placed.</small>
+    </div>
+  </aside>
+
+  <!-- 09 · REEL VIEWER -->
+  <div id="rv" role="dialog" aria-modal="true" aria-label="Lip reel viewer">
+    <div id="rbk"></div>
+    <div id="rbar"></div>
+    <div class="rtop">
+      <span class="rbrand">◉ Ruby’s Organic</span>
+      <div class="rtop-right">
+        <button id="rsnd" type="button" aria-label="Toggle reel sound">🔇</button>
+        <button id="rx" type="button" aria-label="Close viewer">✕</button>
+      </div>
+    </div>
+    <div class="rstage" id="rstg">
+      <div class="rc sd" id="rl"></div>
+      <div class="rc sd" id="rr"></div>
+      <div class="rc" id="rm"></div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="foot-inner">
+      <strong>Ruby’s Organic</strong> — Concept 3D Lipstick Flagship. Procedural lathed Three.js geometry, GSAP ScrollTrigger &amp; Lenis smooth scroll. Prices shown in INR (₹) for demonstration.
+    </div>
+  </footer>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

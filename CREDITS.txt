@@ -1,0 +1,16 @@
+Ruby's Organic — Asset Credits
+
+Muse Portraits (public/muses/):
+- muse-01.jpg: "Soft Curls (Unsplash)" via Wikimedia Commons (CC0)
+- muse-02.jpg: Generated studio beauty portrait
+- muse-03.jpg: Generated studio beauty portrait
+- muse-04.jpg: "Alejandra Higareda 2017 (Unsplash)" via Wikimedia Commons (CC0)
+- muse-05.jpg: "Dark Makeup Look (Unsplash)" via Wikimedia Commons (CC0)
+- muse-06.jpg: Generated studio beauty portrait
+- muse-07.jpg: "Model Features (Unsplash)" via Wikimedia Commons (CC0)
+- muse-08.jpg: "06 (Unsplash)" via Wikimedia Commons (CC0)
+- muse-09.jpg: "Vera 2 (Unsplash)" via Wikimedia Commons (CC0)
+- muse-10.jpg: "Bold Lipstick (Unsplash)" via Wikimedia Commons (CC0)
+
+3D Geometry:
+- All lipstick tubes, caps, collars, bullets, tiered pedestals, ribbon swirl, and petals are procedurally generated in code using Three.js.
